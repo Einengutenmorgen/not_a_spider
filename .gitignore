@@ -7,7 +7,8 @@ venvSpider/
 logs/
 __pycache__
 .vscode/
-data/
+data/*/*
+data/refine_history.json
 results/
 results_gpu/
 results_pretest/
