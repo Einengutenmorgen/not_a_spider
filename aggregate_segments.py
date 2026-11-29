@@ -36,7 +36,7 @@ coords = set(df["coord"])
 
 
 def n_max(mid):
-    return max(abs(int(c.rsplit("_", 1)[1])) for c in coords if c.startswith(mid + "_"))
+    return max((abs(int(c.rsplit("_", 1)[1])) for c in coords if c.startswith(mid + "_")), default=0)
 
 
 def order(sign):
@@ -49,6 +49,7 @@ def order(sign):
             + seg("after_ident", "intermediate_question", "end_of_question")
             + ["end_user_formatting", "newline", "begin_assistant_formatting", "assistant_role",
                "assistant_header_newline"]
+            + [c for c in ("think_open", "think_open_newline", "think_close", "think_close_newline") if c in coords]   # Qwen only
             + seg("begin_of_answer", "intermediate_answer", "end_of_answer")
             + ["end_assistant_formatting"])
 
