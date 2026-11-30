@@ -1,0 +1,50 @@
+rows: 233900 canonical, 233100 after drops
+distinct ident: 239
+distinct wording: 2389
+distinct frame: 10
+distinct slot: 10
+animals: 24
+
+per animal: rows, identifiers
+  Armadillo      9700  10
+  Axolotl        9600  10
+  Bat            9500  10
+  Camel          8900   9
+  Chameleon      9800  10
+  Cheetah        9800  10
+  Elephant       9900  10
+  Flamingo       9700  10
+  Giant Panda    9900  10
+  Giraffe       10000  10
+  Kangaroo       9700  10
+  Narwhal        9800  10
+  Octopus        9900  10
+  Ostrich        9800  10
+  Peacock        9500  10
+  Penguin        9800  10
+  Platypus       9400  10
+  Porcupine     10000  10
+  Seahorse      10000  10
+  Skunk          9800  10
+  Sloth          9900  10
+  Toucan         9400  10
+  Walrus         9500  10
+  Wombat         9800  10
+
+held-out identifiers: 96  per animal: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+held-out frames: {'frame': {np.str_('6'), np.str_('4')}}
+slot/0 held-out slots: [np.str_('diet_type'), np.str_('height'), np.str_('offspring_count'), np.str_('weight')]
+slot/1 held-out slots: [np.str_('activity_pattern'), np.str_('lifespan'), np.str_('taxonomic_class')]
+slot/2 held-out slots: [np.str_('color'), np.str_('number_of_limbs'), np.str_('social_structure')]
+
+n_train matched (min over all conditions): 66192
+condition    train    test clusters  test/animal min-max
+ident       138800   94300       96      3700-4000
+wording     205320   27780      143       980-1200
+frame       186480   46620      239      1780-2000
+slot/0      138840   94260      239      3600-4000
+slot/1      163830   69270      239      2600-3000
+slot/2      163530   69570      239      2700-3000
+strict/0     66192    7640       96       300-320
+strict/1     78184    5640       96       220-240
+strict/2     77704    5580       96       200-240

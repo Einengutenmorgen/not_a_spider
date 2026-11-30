@@ -117,7 +117,8 @@ blocks = next(m for n, m in model.named_modules()
 layers = sorted({int(x) for x in args.layers.split(",")} if args.layers else
                 {max(1, round(L * f)) for f in (0.25, 0.5, 0.75)} | ({best_layer} if best_layer else set()))
 assert all(1 <= k < L for k in layers), f"h-layers must be in 1..{L - 1}: {layers}"
-stop = [i for i in tok.convert_tokens_to_ids(list(cfg.stop_tokens)) if i is not None and i != tok.unk_token_id]
+stop = [i for t, i in zip(cfg.stop_tokens, tok.convert_tokens_to_ids(list(cfg.stop_tokens)))
+        if i is not None and tok.convert_ids_to_tokens(i) == t]
 pad = tok.pad_token_id if tok.pad_token_id is not None else stop[0]
 
 
