@@ -1,7 +1,7 @@
-
 """95% intervals for the patching rates, resampling recipient clusters (animal, identifier).
 
     python3 patching_ci.py /tmp/hau/qwen4 /tmp/hau/qwen27 /tmp/hau/olmo32 > patching_ci.txt
+    python3 patching_ci.py /tmp/hau/qwen4/patching_cells          # runs of patch_cells.py
 
 flip = answer moves to the donor's animal (ok_donor and not ok_recipient), kept = still the recipient's animal.
 Pairs that share a recipient identifier are not independent, so whole clusters are resampled.
@@ -15,7 +15,9 @@ import pandas as pd
 B, rng = 10000, np.random.default_rng(0)
 
 for run in sys.argv[1:]:
-    d = pd.read_csv(Path(run) / "patching" / "patching.csv")
+    p = Path(run)                                     # run dir, its patching_cells/ dir, or a csv
+    f = p if p.suffix == ".csv" else (p / "patching.csv" if (p / "patching.csv").exists() else p / "patching" / "patching.csv")
+    d = pd.read_csv(f, keep_default_na=False)
     d["layer"] = pd.to_numeric(d["layer"], errors="coerce").fillna(-1).astype(int)   # clean rows: "-"
     d["cluster"] = d["recipient"].str.split("|").str[0] + "|" + d["recipient"].str.split("|").str[2]
     d["flip"] = d["ok_donor"].astype(bool) & ~d["ok_recipient"].astype(bool)
