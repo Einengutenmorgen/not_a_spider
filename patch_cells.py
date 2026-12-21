@@ -1,3 +1,4 @@
+
 """Activation patching at the cells where the probe beats the text baseline after correction (compare_cells.py).
 
     MODEL_KEY=qwen4 RUN_DIR=/tmp/hau/qwen4 CUDA_VISIBLE_DEVICES=0 python3 -u patch_cells.py [--windows 0,1]
@@ -5,6 +6,8 @@
 Selection: every (position, layer) with p < --alpha in RUN_DIR/results_segments/compare_cells_all_stud.csv
 (studentized max-T over all positions x layers). h and d cells of the same layer are one patch site: the patch
 replaces h_k, which contains the update d_k. Answer positions are not patchable in the prompt and are skipped.
+--layer-step thins the significant layers of each position, but its first, best (highest delta) and last
+significant layer are always kept.
 
 Pairs: drawn exactly as in patch_boundary.py (same seed, same rules), so the two runs share recipients and donors.
 Per pair and site, greedy generation of the recipient with h_k replaced by the donor's h_k on a window of the
@@ -12,6 +15,8 @@ position +- w tokens (w from --windows; offsets are aligned on the position, and
 dropped, so a window at the last prompt token is one token shorter):
   clean   no patch
   cross   donor of another animal, every selected (position, layer) and window
+          plus position "layerset": all significant positions of one layer patched together (window 0),
+          for every selected layer with at least two significant positions
   same    donor of the same animal, at the best layer of each position (control)
 Writes RUN_DIR/patching_cells/patching.csv (resumable); patching_ci.py reads it with the run dir + "/patching_cells".
 """
@@ -85,12 +90,15 @@ cf = Path(args.cells) if args.cells else run / "results_segments" / "compare_cel
 c = pd.read_csv(cf)
 c = c[(c[args.pcol] < args.alpha) & ~c["coord"].str.contains("answer")].copy()
 c["k"] = c["layer"].str[1:].astype(int)
+best = {coord: int(g.sort_values("delta").iloc[-1]["k"]) for coord, g in c.groupby("coord")}   # as Tab. baselines
 sites = {}                                                       # coord -> sorted layers
 for coord, g in c.groupby("coord"):
     ks = sorted(set(g["k"]))
-    sites[coord] = ks[::args.layer_step]
-best = {coord: int(g.sort_values("stat").iloc[-1]["k"]) for coord, g in c.groupby("coord")}
+    sites[coord] = sorted(set(ks[::args.layer_step]) | {ks[0], best[coord], ks[-1]})   # first, best, last always in
 assert sites, f"no cells with {args.pcol} < {args.alpha} in {cf}"
+# layer sets: all significant positions of a layer (from the full selection), at the selected layers
+sig_at = c.groupby("k")["coord"].apply(lambda s: sorted(set(s))).to_dict()
+layer_sets = {k: sig_at[k] for k in sorted({k for ks in sites.values() for k in ks}) if len(sig_at[k]) >= 2}
 
 
 def index(r, name):
@@ -170,10 +178,12 @@ if path.exists():
     done = set(zip(d0["pair"], d0["kind"], d0["position"], d0["layer"].astype(str)))
 n_sites = sum(len(v) for v in sites.values())
 (out / "config.json").write_text(json.dumps(dict(model=cfg.id, pairs=len(pairs), windows=windows, sites=sites, best=best,
+                                                 layer_sets={str(k): v for k, v in layer_sets.items()},
                                                  cells=str(cf), alpha=args.alpha, pcol=args.pcol, dtype=str(dtype),
                                                  layer_step=args.layer_step, L=L, seed=args.seed), indent=2))
 print(f"{cfg.id}: {len(pairs)} pairs | {len(sites)} positions, {n_sites} sites x windows {windows} "
-      f"= {n_sites * len(windows)} patched generations per pair (+ clean, same) | {dtype}", flush=True)
+      f"+ {len(layer_sets)} layer sets = {n_sites * len(windows) + len(layer_sets)} patched generations per pair "
+      f"(+ clean, same) | {dtype}", flush=True)
 new = not path.exists()
 with open(path, "a", newline="") as fh:
     w = csv.writer(fh)
@@ -195,6 +205,19 @@ with open(path, "a", newline="") as fh:
                             continue
                         hs = hs if hs is not None else hidden(donor)
                         jobs.append((kind, pos, k, win[0], hs[k][0, win[1]]))
+            if kind == "cross":                                  # all significant positions of a layer at once
+                for k, coords in layer_sets.items():
+                    if (i, kind, "layerset", str(k)) in done:
+                        continue
+                    wins = [x for x in (window(R, donor, co, 0) for co in coords) if x is not None]
+                    if len(wins) < 2:
+                        continue
+                    idx = {}                                     # recipient index -> donor index, no duplicates
+                    for ri, di in wins:
+                        for a, b in zip(ri, di):
+                            idx.setdefault(a, b)
+                    hs = hs if hs is not None else hidden(donor)
+                    jobs.append((kind, "layerset", k, list(idx), hs[k][0, list(idx.values())]))
         for kind, pos, k, idx, vec in jobs:
             if (i, kind, pos, str(k)) in done:
                 continue

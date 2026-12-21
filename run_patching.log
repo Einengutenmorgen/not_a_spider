@@ -1,0 +1,14 @@
+nohup: ignoring input
+14:50:53 start olmo7 on GPU 0 (bfloat16, try 1) -> /tmp/hau/olmo7/patch_cells.log
+14:50:53 start qwen4 on GPU 2 (float32, try 1) -> /tmp/hau/qwen4/patch_cells.log
+14:50:53 start qwen27 on GPU 1 (bfloat16, try 1) -> /tmp/hau/qwen27/patch_cells.log
+14:58:55 done  olmo7
+15:14:57 done  qwen4
+19:34:39 done  qwen27
+19:34:39 start olmo32 on GPU 1 (bfloat16, try 1) -> /tmp/hau/olmo32/patch_cells.log
+21:57:40 done  olmo32
+21:57:40 nothing left to run
+  olmo7: done
+  qwen4: done
+  qwen27: done
+  olmo32: done
