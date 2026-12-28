@@ -1,0 +1,43 @@
+skipped (< 30 test pairs): 0 positions
+[h] null max: median 1.8204, 95% 3.0200 | best observed 5.3520 (newline h24)
+[d] null max: median 1.8628, 95% 3.0436 | best observed 4.7290 (newline d21)
+[hd] null max: median 1.9230, 95% 3.1098 | best observed 5.3520 (newline h24)
+cells with the widest sign-flip null (they set the null maximum when not studentized):
+                coord layer  acc_probe  acc_base   delta  null_sd
+intermediate_ident_15   h01     0.0500    0.6326 -0.5827   0.1350
+intermediate_ident_15   h04     0.0972    0.6326 -0.5354   0.1328
+intermediate_ident_15   h03     0.0736    0.6326 -0.5590   0.1327
+intermediate_ident_15   h00     0.0754    0.6326 -0.5572   0.1321
+intermediate_ident_15   d14     0.0922    0.6326 -0.5404   0.1305
+67 positions, 4221 cells | baseline input_bge | 10000 sign flips | studentized | subset all
+cells with p_hd < .05: 29
+                     coord layer  acc_probe  acc_base family  delta  null_sd   stat    p_h    p_d   p_hd
+                   newline   h24     0.6980    0.5625      h 0.1355   0.0253 5.3520 0.0001    NaN 0.0001
+                   newline   h26     0.6972    0.5625      h 0.1347   0.0253 5.3309 0.0001    NaN 0.0001
+                   newline   h27     0.6964    0.5625      h 0.1339   0.0253 5.2854 0.0001    NaN 0.0001
+                   newline   h25     0.6945    0.5625      h 0.1320   0.0251 5.2618 0.0001    NaN 0.0001
+                   newline   h23     0.6937    0.5625      h 0.1312   0.0248 5.2813 0.0001    NaN 0.0001
+                   newline   h30     0.6925    0.5625      h 0.1300   0.0250 5.2060 0.0001    NaN 0.0001
+                   newline   h28     0.6905    0.5625      h 0.1280   0.0250 5.1106 0.0001    NaN 0.0001
+                   newline   h22     0.6886    0.5625      h 0.1261   0.0245 5.1443 0.0001    NaN 0.0001
+                   newline   h29     0.6886    0.5625      h 0.1261   0.0249 5.0596 0.0001    NaN 0.0001
+                   newline   h31     0.6886    0.5625      h 0.1261   0.0249 5.0674 0.0001    NaN 0.0001
+                   newline   h21     0.6865    0.5625      h 0.1240   0.0245 5.0717 0.0001    NaN 0.0001
+                   newline   d21     0.6723    0.5625      d 0.1098   0.0232 4.7290    NaN 0.0002 0.0002
+                   newline   d23     0.6640    0.5625      d 0.1015   0.0230 4.4098    NaN 0.0003 0.0003
+                   newline   d25     0.6620    0.5625      d 0.0995   0.0237 4.2078    NaN 0.0005 0.0008
+                   newline   d28     0.6615    0.5625      d 0.0990   0.0227 4.3544    NaN 0.0005 0.0005
+                   newline   d26     0.6612    0.5625      d 0.0987   0.0227 4.3581    NaN 0.0005 0.0005
+                   newline   d19     0.6588    0.5625      d 0.0963   0.0241 3.9879    NaN 0.0015 0.0018
+                   newline   d29     0.6576    0.5625      d 0.0951   0.0228 4.1656    NaN 0.0005 0.0008
+                   newline   d27     0.6567    0.5625      d 0.0942   0.0229 4.1139    NaN 0.0007 0.0011
+                   newline   d24     0.6555    0.5625      d 0.0930   0.0237 3.9226    NaN 0.0019 0.0025
+                   newline   d22     0.6555    0.5625      d 0.0929   0.0231 4.0162    NaN 0.0015 0.0017
+                   newline   d30     0.6505    0.5625      d 0.0880   0.0223 3.9527    NaN 0.0018 0.0020
+                   newline   h20     0.6435    0.5625      h 0.0810   0.0223 3.6268 0.0065    NaN 0.0083
+begin_assistant_formatting   d27     0.6407    0.5625      d 0.0782   0.0186 4.2002    NaN 0.0005 0.0008
+begin_assistant_formatting   h30     0.6300    0.5625      h 0.0675   0.0186 3.6276 0.0065    NaN 0.0083
+begin_assistant_formatting   h29     0.6291    0.5625      h 0.0665   0.0183 3.6304 0.0063    NaN 0.0083
+begin_assistant_formatting   h28     0.6265    0.5625      h 0.0640   0.0179 3.5794 0.0073    NaN 0.0094
+begin_assistant_formatting   h31     0.6194    0.5625      h 0.0568   0.0179 3.1817 0.0301    NaN 0.0385
+begin_assistant_formatting   h27     0.6187    0.5625      h 0.0562   0.0180 3.1284 0.0349    NaN 0.0453

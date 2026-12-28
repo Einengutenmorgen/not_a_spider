@@ -1,0 +1,131 @@
+skipped (< 30 test pairs): 0 positions
+[h] null max: median 1.9544, 95% 3.1135 | best observed 6.7063 (assistant_role h63)
+[d] null max: median 1.9969, 95% 3.1399 | best observed 6.3117 (assistant_role d56)
+[hd] null max: median 2.0521, 95% 3.1964 | best observed 6.7063 (assistant_role h63)
+cells with the widest sign-flip null (they set the null maximum when not studentized):
+                coord layer  acc_probe  acc_base   delta  null_sd
+intermediate_ident_16   d11     0.0147    0.6583 -0.6436   0.1843
+intermediate_ident_16   h18     0.0228    0.6583 -0.6355   0.1837
+intermediate_ident_16   h00     0.0206    0.6583 -0.6377   0.1835
+intermediate_ident_16   d18     0.0287    0.6583 -0.6296   0.1822
+intermediate_ident_16   h17     0.0258    0.6583 -0.6325   0.1821
+73 positions, 9271 cells | baseline input_own | 10000 sign flips | studentized | subset all
+cells with p_hd < .05: 117
+                     coord layer  acc_probe  acc_base family  delta  null_sd   stat    p_h    p_d   p_hd
+               think_close   h63     0.7699    0.5363      h 0.2337   0.0360 6.4997 0.0001    NaN 0.0001
+begin_assistant_formatting   h63     0.7551    0.5363      h 0.2189   0.0363 6.0357 0.0001    NaN 0.0001
+               think_close   d63     0.7548    0.5363      d 0.2186   0.0358 6.1046    NaN 0.0001 0.0001
+begin_assistant_formatting   d56     0.7528    0.5363      d 0.2165   0.0355 6.1052    NaN 0.0001 0.0001
+begin_assistant_formatting   h62     0.7512    0.5363      h 0.2150   0.0360 5.9777 0.0001    NaN 0.0001
+begin_assistant_formatting   h60     0.7493    0.5363      h 0.2130   0.0359 5.9406 0.0001    NaN 0.0001
+            assistant_role   h63     0.7485    0.5363      h 0.2122   0.0316 6.7063 0.0001    NaN 0.0001
+begin_assistant_formatting   h59     0.7465    0.5363      h 0.2102   0.0357 5.8952 0.0001    NaN 0.0001
+begin_assistant_formatting   h61     0.7464    0.5363      h 0.2101   0.0357 5.8899 0.0001    NaN 0.0001
+begin_assistant_formatting   h57     0.7449    0.5363      h 0.2086   0.0352 5.9267 0.0001    NaN 0.0001
+               think_close   d62     0.7448    0.5363      d 0.2085   0.0339 6.1450    NaN 0.0001 0.0001
+       think_close_newline   h63     0.7445    0.5363      h 0.2082   0.0354 5.8856 0.0001    NaN 0.0001
+begin_assistant_formatting   h40     0.7425    0.5363      h 0.2062   0.0355 5.8041 0.0001    NaN 0.0001
+               think_close   h62     0.7418    0.5363      h 0.2055   0.0341 6.0242 0.0001    NaN 0.0001
+begin_assistant_formatting   h56     0.7400    0.5363      h 0.2038   0.0350 5.8159 0.0001    NaN 0.0001
+            assistant_role   h62     0.7397    0.5363      h 0.2034   0.0315 6.4524 0.0001    NaN 0.0001
+begin_assistant_formatting   h58     0.7392    0.5363      h 0.2029   0.0352 5.7611 0.0001    NaN 0.0001
+begin_assistant_formatting   h35     0.7374    0.5363      h 0.2012   0.0345 5.8237 0.0001    NaN 0.0001
+            assistant_role   h61     0.7374    0.5363      h 0.2011   0.0317 6.3347 0.0001    NaN 0.0001
+begin_assistant_formatting   h36     0.7361    0.5363      h 0.1998   0.0346 5.7707 0.0001    NaN 0.0001
+begin_assistant_formatting   d35     0.7350    0.5363      d 0.1988   0.0344 5.7707    NaN 0.0001 0.0001
+            assistant_role   d63     0.7349    0.5363      d 0.1987   0.0316 6.2905    NaN 0.0001 0.0001
+begin_assistant_formatting   d57     0.7342    0.5363      d 0.1979   0.0340 5.8179    NaN 0.0001 0.0001
+begin_assistant_formatting   h37     0.7339    0.5363      h 0.1976   0.0346 5.7062 0.0001    NaN 0.0001
+            assistant_role   h60     0.7321    0.5363      h 0.1958   0.0314 6.2376 0.0001    NaN 0.0001
+            assistant_role   d56     0.7315    0.5363      d 0.1953   0.0309 6.3117    NaN 0.0001 0.0001
+       think_close_newline   h62     0.7312    0.5363      h 0.1950   0.0341 5.7181 0.0001    NaN 0.0001
+begin_assistant_formatting   h51     0.7310    0.5363      h 0.1948   0.0338 5.7585 0.0001    NaN 0.0001
+begin_assistant_formatting   h38     0.7303    0.5363      h 0.1941   0.0349 5.5671 0.0001    NaN 0.0001
+begin_assistant_formatting   h42     0.7256    0.5363      h 0.1893   0.0341 5.5482 0.0001    NaN 0.0001
+begin_assistant_formatting   h52     0.7251    0.5363      h 0.1888   0.0343 5.5052 0.0001    NaN 0.0001
+begin_assistant_formatting   d40     0.7251    0.5363      d 0.1888   0.0343 5.5047    NaN 0.0001 0.0001
+begin_assistant_formatting   h41     0.7250    0.5363      h 0.1888   0.0346 5.4598 0.0001    NaN 0.0001
+begin_assistant_formatting   h39     0.7249    0.5363      h 0.1887   0.0348 5.4201 0.0001    NaN 0.0001
+begin_assistant_formatting   h53     0.7244    0.5363      h 0.1881   0.0340 5.5349 0.0001    NaN 0.0001
+       think_close_newline   d63     0.7241    0.5363      d 0.1878   0.0357 5.2587    NaN 0.0001 0.0001
+begin_assistant_formatting   d60     0.7240    0.5363      d 0.1877   0.0343 5.4714    NaN 0.0001 0.0001
+begin_assistant_formatting   h43     0.7228    0.5363      h 0.1865   0.0337 5.5287 0.0001    NaN 0.0001
+begin_assistant_formatting   d37     0.7228    0.5363      d 0.1865   0.0355 5.2531    NaN 0.0001 0.0001
+            assistant_role   d58     0.7222    0.5363      d 0.1859   0.0314 5.9224    NaN 0.0001 0.0001
+            assistant_role   d61     0.7217    0.5363      d 0.1854   0.0304 6.0990    NaN 0.0001 0.0001
+            assistant_role   h59     0.7215    0.5363      h 0.1853   0.0312 5.9366 0.0001    NaN 0.0001
+begin_assistant_formatting   d63     0.7201    0.5363      d 0.1838   0.0336 5.4772    NaN 0.0001 0.0001
+begin_assistant_formatting   h54     0.7199    0.5363      h 0.1836   0.0340 5.4051 0.0001    NaN 0.0001
+            assistant_role   h58     0.7189    0.5363      h 0.1826   0.0310 5.8982 0.0001    NaN 0.0001
+            assistant_role   d60     0.7188    0.5363      d 0.1825   0.0304 5.9994    NaN 0.0001 0.0001
+begin_assistant_formatting   h55     0.7182    0.5363      h 0.1819   0.0339 5.3739 0.0001    NaN 0.0001
+begin_assistant_formatting   h44     0.7177    0.5363      h 0.1814   0.0331 5.4882 0.0001    NaN 0.0001
+begin_assistant_formatting   h50     0.7172    0.5363      h 0.1810   0.0331 5.4634 0.0001    NaN 0.0001
+begin_assistant_formatting   d58     0.7169    0.5363      d 0.1806   0.0343 5.2683    NaN 0.0001 0.0001
+begin_assistant_formatting   h49     0.7153    0.5363      h 0.1790   0.0329 5.4405 0.0001    NaN 0.0001
+            assistant_role   h57     0.7150    0.5363      h 0.1787   0.0303 5.8889 0.0001    NaN 0.0001
+            assistant_role   d59     0.7136    0.5363      d 0.1774   0.0304 5.8353    NaN 0.0001 0.0001
+begin_assistant_formatting   d59     0.7134    0.5363      d 0.1771   0.0343 5.1588    NaN 0.0001 0.0001
+begin_assistant_formatting   d41     0.7132    0.5363      d 0.1769   0.0338 5.2289    NaN 0.0001 0.0001
+            assistant_role   d62     0.7128    0.5363      d 0.1765   0.0301 5.8631    NaN 0.0001 0.0001
+begin_assistant_formatting   h46     0.7124    0.5363      h 0.1761   0.0326 5.4057 0.0001    NaN 0.0001
+begin_assistant_formatting   h45     0.7116    0.5363      h 0.1753   0.0327 5.3691 0.0001    NaN 0.0001
+       think_close_newline   h61     0.7106    0.5363      h 0.1743   0.0327 5.3364 0.0001    NaN 0.0001
+               think_close   d61     0.7101    0.5363      d 0.1738   0.0337 5.1526    NaN 0.0001 0.0001
+begin_assistant_formatting   d36     0.7099    0.5363      d 0.1736   0.0334 5.1916    NaN 0.0001 0.0001
+begin_assistant_formatting   d55     0.7085    0.5363      d 0.1722   0.0330 5.2218    NaN 0.0001 0.0001
+       think_close_newline   d62     0.7080    0.5363      d 0.1717   0.0319 5.3896    NaN 0.0001 0.0001
+begin_assistant_formatting   h48     0.7077    0.5363      h 0.1715   0.0325 5.2771 0.0001    NaN 0.0001
+begin_assistant_formatting   h47     0.7075    0.5363      h 0.1712   0.0325 5.2641 0.0001    NaN 0.0001
+begin_assistant_formatting   d53     0.7058    0.5363      d 0.1695   0.0332 5.1022    NaN 0.0001 0.0001
+begin_assistant_formatting   d52     0.7036    0.5363      d 0.1673   0.0337 4.9673    NaN 0.0001 0.0001
+            assistant_role   d57     0.7030    0.5363      d 0.1667   0.0301 5.5370    NaN 0.0001 0.0001
+            assistant_role   h56     0.7025    0.5363      h 0.1662   0.0298 5.5820 0.0001    NaN 0.0001
+begin_assistant_formatting   d39     0.7020    0.5363      d 0.1657   0.0325 5.1031    NaN 0.0001 0.0001
+begin_assistant_formatting   d61     0.7006    0.5363      d 0.1643   0.0324 5.0680    NaN 0.0001 0.0001
+begin_assistant_formatting   d38     0.6999    0.5363      d 0.1636   0.0336 4.8748    NaN 0.0001 0.0001
+begin_assistant_formatting   d42     0.6996    0.5363      d 0.1633   0.0326 5.0165    NaN 0.0001 0.0001
+       think_close_newline   d56     0.6994    0.5363      d 0.1631   0.0311 5.2366    NaN 0.0001 0.0001
+       think_close_newline   h60     0.6942    0.5363      h 0.1580   0.0313 5.0478 0.0001    NaN 0.0001
+begin_assistant_formatting   d62     0.6932    0.5363      d 0.1569   0.0328 4.7868    NaN 0.0001 0.0001
+begin_assistant_formatting   d24     0.6851    0.5363      d 0.1488   0.0314 4.7466    NaN 0.0001 0.0001
+               think_close   h61     0.6837    0.5363      h 0.1475   0.0317 4.6450 0.0001    NaN 0.0001
+begin_assistant_formatting   d21     0.6826    0.5363      d 0.1463   0.0327 4.4770    NaN 0.0004 0.0004
+begin_assistant_formatting   d51     0.6824    0.5363      d 0.1461   0.0321 4.5592    NaN 0.0002 0.0002
+begin_assistant_formatting   d44     0.6800    0.5363      d 0.1437   0.0310 4.6436    NaN 0.0001 0.0001
+       think_close_newline   h58     0.6762    0.5363      h 0.1400   0.0314 4.4604 0.0001    NaN 0.0004
+begin_assistant_formatting   h26     0.6761    0.5363      h 0.1398   0.0321 4.3512 0.0003    NaN 0.0007
+begin_assistant_formatting   d50     0.6756    0.5363      d 0.1393   0.0307 4.5385    NaN 0.0002 0.0002
+       think_close_newline   d61     0.6755    0.5363      d 0.1392   0.0309 4.4984    NaN 0.0003 0.0003
+       think_close_newline   h56     0.6751    0.5363      h 0.1388   0.0305 4.5476 0.0001    NaN 0.0002
+       think_close_newline   h59     0.6746    0.5363      h 0.1383   0.0310 4.4581 0.0001    NaN 0.0004
+            assistant_role   d55     0.6740    0.5363      d 0.1377   0.0305 4.5125    NaN 0.0003 0.0003
+begin_assistant_formatting   h34     0.6710    0.5363      h 0.1348   0.0312 4.3225 0.0004    NaN 0.0007
+begin_assistant_formatting   d43     0.6702    0.5363      d 0.1339   0.0311 4.3133    NaN 0.0007 0.0008
+begin_assistant_formatting   d49     0.6699    0.5363      d 0.1336   0.0302 4.4176    NaN 0.0004 0.0005
+begin_assistant_formatting   d54     0.6698    0.5363      d 0.1335   0.0325 4.1019    NaN 0.0019 0.0022
+            assistant_role   d52     0.6697    0.5363      d 0.1334   0.0289 4.6198    NaN 0.0001 0.0001
+begin_assistant_formatting   h25     0.6694    0.5363      h 0.1331   0.0322 4.1353 0.0011    NaN 0.0017
+begin_assistant_formatting   h28     0.6689    0.5363      h 0.1326   0.0316 4.1902 0.0009    NaN 0.0016
+            assistant_role   h55     0.6676    0.5363      h 0.1313   0.0296 4.4411 0.0001    NaN 0.0004
+begin_assistant_formatting   h24     0.6668    0.5363      h 0.1305   0.0320 4.0830 0.0014    NaN 0.0023
+begin_assistant_formatting   h27     0.6658    0.5363      h 0.1295   0.0320 4.0436 0.0019    NaN 0.0031
+begin_assistant_formatting   d25     0.6648    0.5363      d 0.1285   0.0322 3.9911    NaN 0.0036 0.0039
+begin_assistant_formatting   d45     0.6630    0.5363      d 0.1267   0.0303 4.1830    NaN 0.0013 0.0016
+begin_assistant_formatting   h33     0.6625    0.5363      h 0.1262   0.0312 4.0434 0.0019    NaN 0.0031
+       think_close_newline   h57     0.6622    0.5363      h 0.1260   0.0304 4.1394 0.0011    NaN 0.0017
+begin_assistant_formatting   h32     0.6605    0.5363      h 0.1242   0.0309 4.0267 0.0019    NaN 0.0035
+begin_assistant_formatting   h29     0.6586    0.5363      h 0.1224   0.0313 3.9070 0.0035    NaN 0.0051
+begin_assistant_formatting   d26     0.6582    0.5363      d 0.1220   0.0314 3.8900    NaN 0.0045 0.0056
+       think_close_newline   d58     0.6582    0.5363      d 0.1219   0.0295 4.1296    NaN 0.0013 0.0017
+begin_assistant_formatting   h30     0.6569    0.5363      h 0.1206   0.0310 3.8962 0.0038    NaN 0.0054
+            assistant_role   d53     0.6554    0.5363      d 0.1191   0.0299 3.9790    NaN 0.0037 0.0040
+begin_assistant_formatting   d46     0.6544    0.5363      d 0.1181   0.0295 4.0038    NaN 0.0034 0.0037
+begin_assistant_formatting   h31     0.6531    0.5363      h 0.1169   0.0315 3.7097 0.0069    NaN 0.0093
+            assistant_role   h53     0.6520    0.5363      h 0.1157   0.0288 4.0174 0.0020    NaN 0.0036
+       think_close_newline   d60     0.6517    0.5363      d 0.1154   0.0279 4.1314    NaN 0.0013 0.0017
+            assistant_role   h54     0.6493    0.5363      h 0.1130   0.0290 3.9030 0.0035    NaN 0.0051
+begin_assistant_formatting   h21     0.6443    0.5363      h 0.1080   0.0319 3.3890 0.0214    NaN 0.0282
+begin_assistant_formatting   d27     0.6403    0.5363      d 0.1041   0.0298 3.4882    NaN 0.0170 0.0210
+begin_assistant_formatting   h19     0.6355    0.5363      h 0.0992   0.0286 3.4666 0.0168    NaN 0.0225
+            assistant_role   d40     0.6353    0.5363      d 0.0990   0.0291 3.4002    NaN 0.0224 0.0272

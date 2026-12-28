@@ -1,0 +1,31 @@
+skipped (< 30 test pairs): 0 positions
+[h] null max: median 1.7759, 95% 2.9663 | best observed 4.3434 (newline h24)
+[d] null max: median 1.8041, 95% 3.0042 | best observed 3.7241 (newline d21)
+[hd] null max: median 1.8718, 95% 3.0574 | best observed 4.3434 (newline h24)
+cells with the widest sign-flip null (they set the null maximum when not studentized):
+                coord layer  acc_probe  acc_base   delta  null_sd
+intermediate_ident_15   h01     0.0500    0.6303 -0.5804   0.1360
+intermediate_ident_15   h03     0.0736    0.6303 -0.5568   0.1324
+intermediate_ident_15   h04     0.0972    0.6303 -0.5332   0.1320
+intermediate_ident_15   h00     0.0754    0.6303 -0.5550   0.1311
+intermediate_ident_15   d01     0.0763    0.6303 -0.5540   0.1287
+67 positions, 4221 cells | baseline input_own | 10000 sign flips | studentized | subset all
+cells with p_hd < .05: 17
+                     coord layer  acc_probe  acc_base family  delta  null_sd   stat    p_h    p_d   p_hd
+                   newline   h24     0.6980    0.5822      h 0.1157   0.0266 4.3434 0.0001    NaN 0.0001
+                   newline   h26     0.6972    0.5822      h 0.1150   0.0270 4.2533 0.0001    NaN 0.0001
+                   newline   h27     0.6964    0.5822      h 0.1142   0.0273 4.1847 0.0001    NaN 0.0002
+                   newline   h25     0.6945    0.5822      h 0.1122   0.0269 4.1711 0.0003    NaN 0.0004
+                   newline   h23     0.6937    0.5822      h 0.1115   0.0266 4.1955 0.0001    NaN 0.0002
+                   newline   h30     0.6925    0.5822      h 0.1102   0.0271 4.0682 0.0007    NaN 0.0009
+                   newline   h28     0.6905    0.5822      h 0.1083   0.0268 4.0409 0.0007    NaN 0.0010
+                   newline   h29     0.6886    0.5822      h 0.1064   0.0267 3.9834 0.0009    NaN 0.0015
+                   newline   h22     0.6886    0.5822      h 0.1064   0.0268 3.9702 0.0010    NaN 0.0016
+                   newline   h31     0.6886    0.5822      h 0.1064   0.0269 3.9506 0.0010    NaN 0.0017
+                   newline   h21     0.6865    0.5822      h 0.1043   0.0264 3.9542 0.0010    NaN 0.0016
+                   newline   d21     0.6723    0.5822      d 0.0901   0.0242 3.7241    NaN 0.0036 0.0049
+                   newline   d23     0.6640    0.5822      d 0.0818   0.0234 3.4971    NaN 0.0102 0.0123
+                   newline   d25     0.6620    0.5822      d 0.0798   0.0254 3.1393    NaN 0.0327 0.0395
+                   newline   d28     0.6615    0.5822      d 0.0793   0.0243 3.2606    NaN 0.0222 0.0270
+                   newline   d26     0.6612    0.5822      d 0.0790   0.0250 3.1599    NaN 0.0309 0.0377
+begin_assistant_formatting   d27     0.6407    0.5822      d 0.0585   0.0184 3.1724    NaN 0.0293 0.0358

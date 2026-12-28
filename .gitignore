@@ -18,5 +18,10 @@ positions.jsonl
 results_segments/*.csv
 results_segments/*.txt
 results_segments/*.log
+alt_paper/*
+alt_paper_v3/*
+checks/*
+!results_segments/compare_cells_all_stepdown_input_*
+
 
 
