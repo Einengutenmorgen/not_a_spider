@@ -150,17 +150,24 @@ def main():
     F = ARGS.flip
     xy = (lambda depth, pos: (pos, depth)) if F else (lambda depth, pos: (depth, pos))
     S = ARGS.stack
+    # per model: its rows. Stacked panels do not share rows, so the Olmo panels leave out the Qwen-only tokens;
+    # side by side (shared y-axis) every panel keeps all rows and the Olmo ones are hatched.
+    lay = {key: [r for r in layout if not (S and key.startswith("olmo") and r[2] and r[2][0] in QWEN_ONLY)]
+           for key, _, _ in MODELS}
     if S:                                   # models stacked top to bottom, depth on x, positions as rows
-        fig, axes = plt.subplots(4, 1, figsize=(ARGS.width, 4 * (0.105 * n + 0.2) + 1.1), sharex=True,
-                                 gridspec_kw=dict(hspace=0.08), constrained_layout=True)
+        nr = [len(lay[key]) for key, _, _ in MODELS]
+        fig, axes = plt.subplots(4, 1, figsize=(ARGS.width, sum(0.105 * k + 0.2 for k in nr) + 1.1), sharex=True,
+                                 gridspec_kw=dict(hspace=0.08, height_ratios=nr), constrained_layout=True)
     else:
         h_in = (3.0 if F else 0.115 * n + 0.9) if not ARGS.full else 0.1 * n + 0.9
         fig, axes = plt.subplots(1, 4, figsize=(ARGS.width, h_in), sharey=True,
                                  gridspec_kw=dict(wspace=0.06), constrained_layout=True)
     plt.rcParams.update({"font.size": 7})
-    ext = (-.5, n - .5, 0, 1) if F else (0, 1, n - .5, -.5)
     for ax, (key, name, L) in zip(axes, MODELS):
         d = data[key]
+        layout = lay[key]
+        n = len(layout)
+        ext = (-.5, n - .5, 0, 1) if F else (0, 1, n - .5, -.5)
         D, above, sig_h, sig_d = grids(d, layout, L)
         img = (lambda M: M.T) if F else (lambda M: M)
         ax.imshow(np.zeros((1, n)) if F else np.zeros((n, 1)), cmap=LinearSegmentedColormap.from_list("na", [NA, NA]),
